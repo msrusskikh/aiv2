@@ -1,0 +1,653 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@300;400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&family=Noto+Sans:wght@300;400;500;600;700&family=Ubuntu:wght@300;400;500;700&family=PT+Sans:wght@400;700&family=Fira+Sans:wght@300;400;500;600;700&family=Work+Sans:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* OpenAI-inspired elegant dark mode - sophisticated, warm, and easy on the eyes */
+    --background: 220 15% 13%; /* Deep charcoal with warm undertones */
+    --foreground: 220 10% 90%; /* Soft warm white */
+    --card: 220 15% 16%; /* Subtle elevation with warm undertones */
+    --card-foreground: 220 10% 90%;
+    --popover: 220 15% 16%;
+    --popover-foreground: 220 10% 90%;
+    --primary: 220 10% 90%; /* Warm white for primary elements */
+    --primary-foreground: 220 15% 8%; /* Darker text for better contrast on light primary background */
+    --secondary: 220 15% 20%; /* Softer secondary with warm undertones */
+    --secondary-foreground: 220 10% 90%;
+    --muted: 220 15% 20%; /* Softer muted with warm undertones */
+    --muted-foreground: 220 10% 70%; /* Softer muted text for better readability */
+    --accent: 220 15% 20%; /* Softer accent with warm undertones */
+    --accent-foreground: 220 10% 90%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 220 10% 90%;
+    --border: 220 15% 25%; /* Softer borders with warm undertones */
+    --input: 220 15% 20%;
+    --ring: 220 10% 70%; /* Softer ring color for better focus states */
+  }
+
+  /* Force light mode as default to prevent color issues */
+  html {
+    color-scheme: light;
+  }
+
+  /* Ensure CSS variables are always available */
+  html:not(.dark) {
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    
+    /* Fallback colors if CSS variables fail */
+    background-color: hsl(var(--background, 0 0% 100%));
+    color: hsl(var(--foreground, 222.2 84% 4.9%));
+    
+    /* Additional fallbacks for better compatibility */
+    background-color: #ffffff;
+    color: #171717;
+  }
+  
+  /* Ensure text is always readable */
+  h1, h2, h3, h4, h5, h6 {
+    color: hsl(var(--foreground, 222.2 84% 4.9%));
+    color: #171717;
+  }
+  
+  p, span, div {
+    color: hsl(var(--foreground, 222.2 84% 4.9%));
+    color: #171717;
+  }
+  
+  /* Dark mode overrides */
+  .dark body {
+    background-color: hsl(var(--background, 220 15% 13%));
+    color: hsl(var(--foreground, 220 10% 90%));
+    background-color: #1f2937;
+    color: #f9fafb;
+  }
+  
+  .dark h1, .dark h2, .dark h3, .dark h4, .dark h5, .dark h6 {
+    color: hsl(var(--foreground, 220 10% 90%));
+    color: #f9fafb;
+  }
+  
+  .dark p, .dark span, .dark div {
+    color: hsl(var(--foreground, 220 10% 90%));
+    color: #f9fafb;
+  }
+  
+  /* Button text visibility fixes */
+  .bg-primary {
+    background-color: hsl(var(--primary, 222.2 47.4% 11.2%));
+    background-color: #171717;
+  }
+  
+  .text-primary-foreground {
+    color: hsl(var(--primary-foreground, 210 40% 98%));
+    color: #ffffff;
+  }
+  
+  .bg-primary:hover {
+    background-color: hsl(var(--primary) / 0.9);
+    background-color: #404040;
+  }
+  
+  /* Ensure button text is always visible */
+  button, .btn, [role="button"] {
+    color: hsl(var(--foreground, 222.2 84% 4.9%));
+    color: #171717;
+  }
+  
+  .dark button, .dark .btn, .dark [role="button"] {
+    color: hsl(var(--foreground, 220 10% 90%));
+    color: #f9fafb;
+  }
+  
+  /* Specific button variant fixes */
+  .bg-primary.text-primary-foreground {
+    color: #ffffff !important;
+  }
+  
+  .dark .bg-primary.text-primary-foreground {
+    color: #ffffff !important;
+  }
+  
+  /* Additional button text visibility fixes */
+  .inline-flex.items-center.justify-center.whitespace-nowrap.rounded-md.text-sm.font-medium {
+    color: hsl(var(--foreground, 222.2 84% 4.9%));
+    color: #171717;
+  }
+  
+  .dark .inline-flex.items-center.justify-center.whitespace-nowrap.rounded-md.text-sm.font-medium {
+    color: hsl(var(--foreground, 220 10% 90%));
+    color: #f9fafb;
+  }
+  
+  /* Force dark text on light primary buttons in dark mode */
+  .dark .bg-primary .text-primary-foreground,
+  .dark .bg-primary.text-primary-foreground,
+  .dark button.bg-primary,
+  .dark .bg-primary button {
+    color: hsl(var(--primary-foreground)) !important;
+  }
+  
+  /* Force white text on primary buttons in light mode */
+  .bg-primary .text-primary-foreground,
+  .bg-primary.text-primary-foreground,
+  button.bg-primary,
+  .bg-primary button {
+    color: #ffffff !important;
+  }
+  
+  /* Ensure all button text is visible in light mode */
+  [class*="bg-primary"] {
+    color: #ffffff !important;
+  }
+  
+  [class*="bg-primary"] span,
+  [class*="bg-primary"] div {
+    color: #ffffff !important;
+  }
+  
+  /* Dark mode primary button text */
+  .dark [class*="bg-primary"] {
+    color: hsl(var(--primary-foreground)) !important;
+  }
+  
+  .dark [class*="bg-primary"] span,
+  .dark [class*="bg-primary"] div {
+    color: hsl(var(--primary-foreground)) !important;
+  }
+  
+  /* Dev button specific styling */
+  .bg-green-600,
+  .bg-green-600 *,
+  .bg-green-600 span,
+  .bg-green-600 div {
+    color: #ffffff !important;
+  }
+  
+  .bg-green-600 .text-white,
+  .bg-green-600.text-white {
+    color: #ffffff !important;
+  }
+  
+  /* Force white text on green backgrounds */
+  [class*="bg-green-600"] {
+    color: #ffffff !important;
+  }
+  
+  [class*="bg-green-600"] * {
+    color: #ffffff !important;
+  }
+  
+  /* Enhanced dark mode scrollbar styling */
+  .dark ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  .dark ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  
+  .dark ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 4px;
+  }
+  
+  /* Command menu scrollbar styling */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 3px;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+  
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.2);
+  }
+  
+  .dark .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.4);
+  }
+  
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+  
+  /* Improved selection styling for dark mode */
+  .dark ::selection {
+    background: hsl(var(--accent) / 0.3);
+    color: hsl(var(--accent-foreground));
+  }
+  
+  /* Enhanced focus states for better accessibility */
+  .dark *:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background;
+  }
+  
+  /* Enhanced focus ring for dark mode */
+  .dark .focus-ring:focus {
+    @apply ring-offset-0;
+  }
+  
+  /* Fallback styles for when CSS variables aren't working */
+  .fallback-colors {
+    background-color: #ffffff;
+    color: #171717;
+  }
+  
+  .dark .fallback-colors {
+    background-color: #1f2937;
+    color: #f9fafb;
+  }
+  
+  /* Enhanced lesson styling */
+  .lesson-content {
+    @apply max-w-4xl mx-auto;
+  }
+  
+  .lesson-content h1 {
+    @apply text-3xl font-bold text-foreground mb-6 mt-8 first:mt-0;
+  }
+  
+  .lesson-content h2 {
+    @apply text-2xl font-semibold text-foreground mb-4 mt-8;
+  }
+  
+  .lesson-content h3 {
+    @apply text-xl font-medium text-foreground mb-3 mt-6;
+  }
+  
+  .lesson-content p {
+    @apply text-base leading-relaxed text-foreground mb-4;
+  }
+  
+  .lesson-content ul {
+    @apply my-4 space-y-2 list-disc pl-6;
+  }
+  
+  .lesson-content li {
+    @apply text-foreground;
+  }
+  
+  .lesson-content strong {
+    @apply font-semibold text-foreground;
+  }
+  
+
+  
+
+  
+  .lesson-content tr:hover {
+    @apply bg-accent transition-colors duration-150;
+  }
+  
+  /* Enhanced interactive elements for dark mode */
+  .dark a:not(.lesson-content a) {
+    @apply text-primary hover:text-primary/80 transition-colors duration-200;
+  }
+  
+  .dark button:not([disabled]) {
+    @apply transition-all duration-200;
+  }
+  
+  .dark button:not([disabled]):hover {
+    @apply transform scale-[1.02];
+  }
+  
+  /* Elegant card shadows for dark mode */
+  .dark .bg-card {
+    box-shadow: 0 1px 3px 0 hsl(var(--background) / 0.1), 0 1px 2px -1px hsl(var(--background) / 0.1);
+  }
+  
+  /* Enhanced input styling for dark mode */
+  
+  /* Enhanced input styling for dark mode */
+  .dark input, .dark textarea {
+    background-color: hsl(var(--background));
+    border-color: hsl(var(--border));
+    color: hsl(var(--foreground));
+  }
+  
+  .dark input::placeholder, .dark textarea::placeholder {
+    color: hsl(var(--muted-foreground));
+  }
+  
+  .dark input:focus, .dark textarea:focus {
+    border-color: hsl(var(--ring));
+    box-shadow: 0 0 0 1px hsl(var(--ring) / 0.2);
+  }
+  
+  /* Workflow content formatting */
+  .workflow-content {
+    @apply text-gray-700 dark:text-gray-300 leading-relaxed;
+  }
+  
+  .workflow-content h2 {
+    @apply text-xl font-semibold mt-6 mb-3 text-gray-900 dark:text-gray-100;
+  }
+  
+  .workflow-content h3 {
+    @apply text-lg font-semibold mt-4 mb-2 text-gray-800 dark:text-gray-200;
+  }
+  
+  .workflow-content h4 {
+    @apply text-base font-semibold mt-3 mb-2 text-gray-700 dark:text-gray-300;
+  }
+  
+  /* Lists converted to paragraphs, no list styling needed */
+  
+  /* Improved grey highlights for dark mode readability */
+  .dark .bg-gray-50 {
+    background-color: #374151 !important; /* Darker grey for better contrast */
+  }
+  
+  .dark .bg-gray-100 {
+    background-color: #4b5563 !important; /* Darker grey for better contrast */
+  }
+  
+  .dark .bg-gray-200 {
+    background-color: #6b7280 !important; /* Darker grey for better contrast */
+  }
+  
+  .dark .bg-gray-800 {
+    background-color: #1f2937 !important; /* Slightly lighter for better contrast */
+  }
+  
+  .dark .bg-gray-900 {
+    background-color: #111827 !important; /* Slightly lighter for better contrast */
+  }
+  
+  .dark .bg-gray-950 {
+    background-color: #0f172a !important; /* Slightly lighter for better contrast */
+  }
+  
+  /* Improve text contrast on grey backgrounds in dark mode */
+  .dark .bg-gray-50 .text-gray-700,
+  .dark .bg-gray-100 .text-gray-700,
+  .dark .bg-gray-200 .text-gray-700 {
+    color: #f9fafb !important; /* White text for better contrast */
+  }
+  
+  .dark .bg-gray-50 .text-gray-600,
+  .dark .bg-gray-100 .text-gray-600,
+  .dark .bg-gray-200 .text-gray-600 {
+    color: #e5e7eb !important; /* Light grey text for better contrast */
+  }
+  
+  .dark .bg-gray-800 .text-gray-300,
+  .dark .bg-gray-900 .text-gray-300 {
+    color: #f3f4f6 !important; /* Lighter text for better contrast */
+  }
+  
+  /* Make all table borders consistent in dark mode */
+  .dark table {
+    border-color: #4b5563 !important; /* Consistent border color for all table elements */
+  }
+  
+  .dark table th {
+    border-color: #4b5563 !important; /* Same as table border */
+  }
+  
+  .dark table td {
+    border-color: #4b5563 !important; /* Same as table border */
+  }
+  
+  .dark table tr {
+    border-color: #4b5563 !important; /* Same as table border */
+  }
+  
+  /* Override any existing border classes for tables in dark mode */
+  .dark .border-gray-200,
+  .dark .border-gray-300,
+  .dark .border-gray-600,
+  .dark .border-gray-700 {
+    border-color: #4b5563 !important;
+  }
+  
+  .dark .divide-gray-200,
+  .dark .divide-gray-300,
+  .dark .divide-gray-600,
+  .dark .divide-gray-700 {
+    border-color: #4b5563 !important;
+  }
+  
+  .workflow-content p {
+    @apply mb-1;
+  }
+  
+  .workflow-content strong {
+    @apply font-semibold;
+  }
+  
+  .workflow-content em {
+    @apply italic;
+  }
+}
+
+/* High-DPI and cross-screen compatibility */
+@layer base {
+  /* Optimize font rendering across different screens */
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+    
+    /* Better scaling on high-DPI displays */
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    
+    /* Smooth scrolling for better UX */
+    scroll-behavior: smooth;
+  }
+  
+  /* Ensure consistent rendering across different operating systems */
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+    line-height: 1.6;
+    letter-spacing: -0.011em;
+    
+    /* Better text rendering on Windows */
+    -webkit-font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+  
+  /* Optimize headings for different screen densities */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    
+    /* Better rendering on high-DPI displays */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Ensure consistent button rendering */
+  button, input, textarea, select {
+    font-family: inherit;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  /* Ultra-wide screen support */
+  .container-ultra-wide {
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+  
+  .container-wide {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  
+  /* Better content distribution on wide screens */
+  .content-max-width {
+    max-width: min(90vw, 1200px);
+    margin: 0 auto;
+  }
+  
+  .content-max-width-wide {
+    max-width: min(95vw, 1600px);
+    margin: 0 auto;
+  }
+  
+  /* Improved focus states for accessibility */
+  .focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: 0.375rem;
+  }
+  
+  /* Better hover states for different input devices */
+  @media (hover: hover) {
+    .hover-lift {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    .hover-lift:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+  }
+  
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Ultra-wide screen specific optimizations */
+@media (min-width: 1920px) {
+  .container-wide {
+    max-width: 1800px;
+    padding: 0 3rem;
+  }
+  
+  .content-max-width-wide {
+    max-width: 1400px;
+  }
+  
+  /* Better content distribution on ultra-wide screens */
+  .ultra-wide-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 2rem;
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+  
+  .ultra-wide-main {
+    grid-column: 2;
+  }
+  
+  .ultra-wide-sidebar {
+    grid-column: 1;
+  }
+  
+  .ultra-wide-extra {
+    grid-column: 3;
+  }
+}
+
+/* High-DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Ensure crisp rendering on high-DPI displays */
+  .high-dpi-optimized {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+  
+  /* Better text rendering on high-DPI */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* Windows-specific optimizations */
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  /* Better rendering on Windows */
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Fix Windows-specific button rendering */
+  button {
+    -ms-high-contrast-adjust: none;
+  }
+}
+
+/* macOS-specific optimizations */
+@media screen and (-webkit-min-device-pixel-ratio: 0) {
+  /* Better rendering on macOS */
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif;
+  }
+}
